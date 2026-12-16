@@ -9,7 +9,7 @@ from rest_framework.permissions import IsAuthenticated
 
 from rest_framework_simplejwt.tokens import RefreshToken
 from rest_framework_simplejwt.exceptions import TokenError
-
+from rest_framework_simplejwt.settings import api_settings
 from django.contrib.auth.tokens import default_token_generator
 from django.utils.http import urlsafe_base64_encode, urlsafe_base64_decode
 from django.utils.encoding import force_bytes, force_str
@@ -50,6 +50,7 @@ class SignupView(generics.CreateAPIView):
 
 
 # SIGNIN
+
 class SigninView(APIView):
 
     authentication_classes = []
@@ -69,13 +70,16 @@ class SigninView(APIView):
 
             refresh = RefreshToken.for_user(user)
 
+            # Convert MongoDB ObjectId to string in JWT
+            refresh[api_settings.USER_ID_CLAIM] = str(user.pk)
+
             return Response(
                 {
                     "message": "Login successful!",
                     "refresh": str(refresh),
                     "access": str(refresh.access_token),
                     "user": {
-                        "id": user.id,
+                        "id": str(user.pk),
                         "full_name": user.full_name,
                         "email": user.email,
                         "phone": user.phone,
@@ -87,11 +91,16 @@ class SigninView(APIView):
                 },
                 status=status.HTTP_200_OK
             )
+        error_message = serializer.errors.get(
+            'non_field_errors',
+            ['Invalid email or password.']
+        )[0]
 
         return Response(
-            serializer.errors,
+            {"error": error_message},
             status=status.HTTP_400_BAD_REQUEST
         )
+
 
 
 # PROFILE - GET AND UPDATE
@@ -152,6 +161,7 @@ class ProfileView(APIView):
             serializer.errors,
             status=status.HTTP_400_BAD_REQUEST
         )
+
 
 
 # DEACTIVATE ACCOUNT - SOFT DELETE

@@ -2,6 +2,7 @@
 import React, { useState } from "react";
 import API from "../api";
 import "./ResetPassword.css";
+import getErrorMessage from "../utils/errorHandler";
 
 function ResetPassword({ uid, token, onBack }) {
 

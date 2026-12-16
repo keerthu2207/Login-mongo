@@ -2,6 +2,7 @@
 import React, { useState } from "react";
 import API from "../api";
 import "./ForgotPassword.css";
+import getErrorMessage from "../utils/errorHandler";
 
 function ForgotPassword({ onBack }) {
     const [email, setEmail] = useState("");

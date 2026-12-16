@@ -2,7 +2,7 @@
 import React, { useState } from "react";
 import API from "../api";
 import "./Signup.css";
-
+import getErrorMessage from "../utils/errorHandler";
 function Signup() {
     const [formData, setFormData] = useState({
         full_name: "",

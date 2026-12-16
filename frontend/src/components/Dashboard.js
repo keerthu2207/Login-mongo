@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from "react";
 import API from "../api";
 import "./Dashboard.css";
+import getErrorMessage from "../utils/errorHandler";
 
 function Dashboard({ user, onLogout }) {
 

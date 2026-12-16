@@ -39,6 +39,8 @@ class SignupSerializer(serializers.ModelSerializer):
 # PROFILE SERIALIZER
 class ProfileSerializer(serializers.ModelSerializer):
 
+    id = serializers.CharField(read_only=True)
+
     class Meta:
         model = User
         fields = [
@@ -53,8 +55,6 @@ class ProfileSerializer(serializers.ModelSerializer):
         ]
 
         read_only_fields = ['id']
-
-
 # SIGNIN SERIALIZER
 class SigninSerializer(serializers.Serializer):
 

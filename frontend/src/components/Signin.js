@@ -2,7 +2,7 @@
 import React, { useState } from "react";
 import API from "../api";
 import "./Signin.css";
-
+import getErrorMessage from "../utils/errorHandler";
 function Signin({ onForgot, onLogin }) {
     const [formData, setFormData] = useState({
         email: "",
@@ -27,6 +27,7 @@ function Signin({ onForgot, onLogin }) {
         setIsLoading(true);
 
         try {
+            console.log("Signin data:", formData);
             const response = await API.post("signin/", formData);
 
             // Temporary storage for this learning project
@@ -42,20 +43,14 @@ function Signin({ onForgot, onLogin }) {
                 password: ""
             });
 
-        } catch (error) {
-            setIsSuccess(false);
-
-            const errors = error.response?.data;
-
-            setMessage(
-                errors
-                    ? JSON.stringify(errors)
-                    : "Unable to connect to the server."
-            );
-        } finally {
-            setIsLoading(false);
-        }
+            } catch (error) {
+                setIsSuccess(false);
+                setMessage(getErrorMessage(error));
+            } finally {
+                setIsLoading(false);
+            }
     };
+
 
     return (
         <div className="signin-page">

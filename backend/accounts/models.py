@@ -11,21 +11,31 @@ from django.contrib.auth.models import (
 class UserManager(BaseUserManager):
 
     def create_user(self, email, password=None, **extra_fields):
-
         if not email:
             raise ValueError("Email address is required")
 
         email = self.normalize_email(email)
 
-        user = self.model(
-            email=email,
-            **extra_fields
-        )
+        # Generate the next sequential user ID
+        existing_ids = self.model.objects.values_list('user_id', flat=True)
 
+        import re
+
+        numbers = [
+            int(match.group(1))
+            for uid in existing_ids
+            if uid and (match := re.fullmatch(r'USR(\d+)', uid))
+        ]
+
+        next_number = max(numbers, default=0) + 1
+        extra_fields['user_id'] = f"USR{next_number:04d}"
+
+        user = self.model(email=email, **extra_fields)
         user.set_password(password)
         user.save(using=self._db)
 
         return user
+
 
     def create_superuser(self, email, password=None, **extra_fields):
 
@@ -44,6 +54,13 @@ class UserManager(BaseUserManager):
 
 # Custom User Model
 class User(AbstractBaseUser, PermissionsMixin):
+
+    user_id = models.CharField(
+        max_length=20,
+        unique=True,
+        blank=True,
+        null=True
+    )
 
     GENDER_CHOICES = [
         ("Male", "Male"),

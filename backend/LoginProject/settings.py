@@ -157,6 +157,10 @@ from datetime import timedelta
 SIMPLE_JWT = {
     'ACCESS_TOKEN_LIFETIME': timedelta(minutes=5),
     'REFRESH_TOKEN_LIFETIME': timedelta(days=1),
+
+    
+    'USER_ID_FIELD': 'id',
+    'USER_ID_CLAIM': 'user_id',
 }
 
 # Email Configuration
@@ -168,7 +172,7 @@ EMAIL_PORT = 587
 EMAIL_USE_TLS = True
 
 EMAIL_HOST_USER = 'keerthanaachandru2005@gmail.com'
-EMAIL_HOST_PASSWORD = 'your_email_password'  
+EMAIL_HOST_PASSWORD = 'zzcfoflclkyqtovk'  
 
 DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
 
